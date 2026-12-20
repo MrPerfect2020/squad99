@@ -4,6 +4,10 @@ Official website of **SQUAD 99**, a Dark War: Survival alliance on Server 619.
 
 > We don't start wars. We finish them. Stronger together.
 
+**Live site:** https://mrperfect2020.github.io/squad99/
+
+**Repository:** https://github.com/mrperfect2020/squad99
+
 ## Pages
 
 | Page | File | What it has |
@@ -15,6 +19,7 @@ Official website of **SQUAD 99**, a Dark War: Survival alliance on Server 619.
 | Hero Leveling Food | `food-calculator.html` | Food needed to level a hero from 1 to 200 |
 | Skill Book Calculator | `skill-books.html` | Skill Books needed to level a skill from 1 to 30 |
 | Hero Star Up Calculator | `hero-star-up.html` | Fragments needed to star up a hero, with a clickable star picker |
+| APC Modding Workshop | `apc-workshop.html` | Titanium Alloy and Design Blueprints needed to upgrade the six APC parts |
 
 ## Project structure
 
@@ -27,14 +32,24 @@ Official website of **SQUAD 99**, a Dark War: Survival alliance on Server 619.
 ├── food-calculator.html
 ├── skill-books.html
 ├── hero-star-up.html
+├── apc-workshop.html
 ├── style.css          # shared styles for every page
-├── calc.js            # Food calculator + cost data
-├── skill-calc.js      # Skill Book calculator + cost data
+├── i18n.js            # language switcher + all translations
+├── calc.js            # Food and Skill Book calculators + cost data
 ├── star-calc.js       # Hero Star Up calculator + cost data
+├── apc-calc.js        # APC Modding Workshop calculator + cost data
 └── assets/            # logo, banner and tool icons
 ```
 
 It is a plain static site: HTML, CSS and JavaScript. There is nothing to install and no build step.
+
+## Languages
+
+The site opens in the visitor's browser language when it is supported, and falls back to English. Visitors can switch language with the menu in the top bar, and the choice is remembered on their device.
+
+Supported: English, Español, Português, Русский, Türkçe, العربية (right-to-left), 日本語, 한국어, Français, Deutsch, Bahasa Indonesia, Tiếng Việt, ไทย, Italiano and 中文（简体）. Traditional Chinese browsers fall back to the Simplified Chinese text.
+
+All translations live in `i18n.js`. To fix a translation, edit the text for that language. To add a language, add a new block with the same English keys, then add its name to the language list in the same file.
 
 ## Run it locally
 
@@ -45,7 +60,7 @@ Open `index.html` in any browser. No server is needed.
 1. Upload all of these files to a **public** GitHub repository, keeping the folder structure.
 2. Go to **Settings → Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**, select the `main` branch and the `/ (root)` folder, then save.
-4. After a minute or two, the site is live at `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`.
+4. After a minute or two, the site is live. Ours is at https://mrperfect2020.github.io/squad99/.
 
 A custom domain can be added under **Settings → Pages**.
 
@@ -54,8 +69,8 @@ A custom domain can be added under **Settings → Pages**.
 Edit a file on GitHub (pencil icon), then commit. The site updates within a minute or two.
 
 - **Discord link:** change the invite URL in `index.html` and `discord.html`.
-- **About text:** edit `about.html`.
-- **Calculator numbers:** the costs are listed at the top of `calc.js` (Food), `skill-calc.js` (Skill Books) and `star-calc.js` (Hero Star Up). If the game changes a cost, change the number there.
+- **About text:** edit `about.html`, and the matching translations in `i18n.js`. The English sentence in the page is the key, so if you change it, change the same sentence in `i18n.js` too.
+- **Calculator numbers:** the costs are listed at the top of `calc.js` (Food and Skill Books) and `star-calc.js` (Hero Star Up). If the game changes a cost, change the number there.
 - **Colors and fonts:** `style.css`. The main colors are defined at the top as `--blood`, `--steel` and `--ink`.
 - **Images:** replace the files in `assets/` and keep the same file names.
 

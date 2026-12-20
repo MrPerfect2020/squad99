@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>APC Modding Workshop Calculator | SQUAD 99</title>
+<meta name="description" content="SQUAD 99, a Dark War: Survival alliance. Stronger together.">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="nav"><div class="wrap"><a class="brand" href="index.html"><img src="assets/logo.webp" alt=""><span>SQUAD <b>99</b></span></a><nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="discord.html">Discord</a></li><li><a href="about.html">About</a></li><li><a href="tools.html" aria-current="page">Tools</a></li></ul></nav></div></header>
+<main>
+<section><div class="wrap">
+<a class="back" href="tools.html">Back to Tools</a>
+<div class="calc" id="apc">
+<h3>APC Modding Workshop calculator</h3>
+<p class="sub">Set the current and target level of each of the six APC parts. Costs cover levels 0 to 66.</p>
+<img class="apcimg" src="assets/apc.webp" alt="">
+<div class="apcall">
+<div><label for="apcf">All parts from</label><input id="apcf" type="number" min="0" max="66" value="0" inputmode="numeric"></div>
+<div><label for="apcto">All parts to</label><input id="apcto" type="number" min="0" max="66" value="66" inputmode="numeric"></div>
+<button type="button" class="btn" id="apcap">Apply to all parts</button>
+<button type="button" class="btn ghost" id="apcrs">Reset</button>
+</div>
+<div class="parts" id="apcparts"></div>
+<div class="res" role="status" aria-live="polite"><span class="lb">Total required</span><div class="tot"><div><span class="k">Titanium Alloy</span><b id="apcA">0</b></div><div><span class="k">Design Blueprints</span><b id="apcB">0</b></div></div><p id="apcm"></p></div>
+<details><summary>Per-part breakdown</summary><div class="tw"><table><thead><tr><th>Part</th><th>Levels</th><th class="n">Titanium Alloy</th><th class="n">Design Blueprints</th></tr></thead><tbody id="apcbd"></tbody></table></div></details>
+<details><summary>Cost per level</summary><div class="tw"><table><thead><tr><th>Level</th><th class="n">Titanium Alloy</th><th class="n">Design Blueprints</th></tr></thead><tbody id="apcrows"></tbody></table></div></details>
+</div></div></section>
+</main>
+<footer><div class="wrap"><span>&copy; 2026 SQUAD 99. Not affiliated with the makers of Dark War: Survival.</span><span>Stronger together.</span></div></footer>
+<script src="i18n.js"></script>
+<script src="apc-calc.js"></script>
+</body></html>
