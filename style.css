@@ -168,3 +168,19 @@ html[lang=zh]{--display:"Impact","PingFang SC","Microsoft YaHei","Noto Sans SC",
 html[lang=ko]{--display:"Impact","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;--body:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
 html[lang=th]{--display:"Leelawadee UI","Noto Sans Thai",Tahoma,sans-serif;--body:"Leelawadee UI","Noto Sans Thai",Tahoma,sans-serif}
 html[lang=th] *,html[lang=zh] *,html[lang=ja] *,html[lang=ko] *{letter-spacing:0!important}
+
+.bgh{margin:34px 0 14px;font:600 30px var(--display);letter-spacing:.05em;color:var(--blood)}
+.bgh:first-child{margin-top:20px}
+.card.b{padding:16px;gap:14px;align-items:center}
+.card.b .ic{width:44px;height:44px}
+.card.b h3{margin:0;font-size:24px}
+.card.b p{margin-top:2px;font-size:15px}
+.crow.sp{margin-top:16px}
+.tot.bt{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 18px}
+.tot.bt .k{font-size:17px}
+.tot.bt b{font-size:clamp(20px,2.4vw,26px);line-height:1.15;word-break:normal;overflow-wrap:anywhere}
+.res p.bad:empty{display:none}
+
+.ri{width:22px;height:22px;display:inline-block;vertical-align:middle;margin-inline-end:6px}
+.card.b .ic{width:52px;height:52px}
+.tot .k{display:flex;align-items:center}

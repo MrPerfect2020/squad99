@@ -20,6 +20,7 @@ Official website of **SQUAD 99**, a Dark War: Survival alliance on Server 619.
 | Skill Book Calculator | `skill-books.html` | Skill Books needed to level a skill from 1 to 30 |
 | Hero Star Up Calculator | `hero-star-up.html` | Fragments needed to star up a hero, with a clickable star picker |
 | APC Modding Workshop | `apc-workshop.html` | Titanium Alloy and Design Blueprints needed to upgrade the six APC parts |
+| Building calculator | `buildings.html`, `building.html` | List of every building; each opens a page with upgrade resources and time per level |
 
 ## Project structure
 
@@ -33,11 +34,14 @@ Official website of **SQUAD 99**, a Dark War: Survival alliance on Server 619.
 ├── skill-books.html
 ├── hero-star-up.html
 ├── apc-workshop.html
+├── buildings.html
+├── building.html
 ├── style.css          # shared styles for every page
 ├── i18n.js            # language switcher + all translations
 ├── calc.js            # Food and Skill Book calculators + cost data
 ├── star-calc.js       # Hero Star Up calculator + cost data
 ├── apc-calc.js        # APC Modding Workshop calculator + cost data
+├── buildings.js       # building list + building cost data
 └── assets/            # logo, banner and tool icons
 ```
 
@@ -73,6 +77,16 @@ Edit a file on GitHub (pencil icon), then commit. The site updates within a minu
 - **Calculator numbers:** the costs are listed at the top of `calc.js` (Food and Skill Books) and `star-calc.js` (Hero Star Up). If the game changes a cost, change the number there.
 - **Colors and fonts:** `style.css`. The main colors are defined at the top as `--blood`, `--steel` and `--ink`.
 - **Images:** replace the files in `assets/` and keep the same file names.
+
+## Adding building costs
+
+Open `buildings.js` and find the line `var DATA={};`. Add one line per building, using the building id from the list above it:
+
+```js
+DATA.watchtower={stages:['1','2','3'],res:['Wood','Iron','Electricity'],steps:[[3,200,0,0],[20,720,0,0]]};
+```
+
+`stages` are the levels in order. `steps[i]` is `[seconds, resource 1, resource 2, resource 3]` to go from `stages[i]` to `stages[i+1]`, so there is always one fewer step than stages. Buildings without data show "Coming soon" on the list.
 
 ## Adding a new tool
 
