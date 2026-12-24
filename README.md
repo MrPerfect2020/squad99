@@ -12,7 +12,7 @@ Official website of **SQUAD 99**, a Dark War: Survival alliance on Server 619.
 
 | Page | File | What it has |
 | --- | --- | --- |
-| Home | `index.html` | Banner, Join Discord button, links to every page |
+| Home | `index.html` | Alliance hub with Server 619 identity, Discord and alliance links, and featured game tools |
 | Discord | `discord.html` | Discord invite for new members |
 | About | `about.html` | Who we are, what we value, how we play |
 | Tools | `tools.html` | List of free tools for members |
@@ -22,7 +22,8 @@ Official website of **SQUAD 99**, a Dark War: Survival alliance on Server 619.
 | APC Modding Workshop | `apc-workshop.html` | Titanium Alloy and Design Blueprints needed to upgrade the six APC parts |
 | Building calculator | `buildings.html`, `building.html` | List of every building; each opens a page with upgrade resources and time per level |
 | Armory Planner | `armory-planner.html` | Choose which alliance holds each armory around the Capital, then download the plan as an image |
-| Pixel Art for Bio | `pixel-bio.html` | Build pixel art for the in-game bio (background, motif, name, palette, glow, sparkle) and copy the code |
+| Pixel Art for Bio | `pixel-bio.html` | Build in-game bio art with 16 scenes, 56 motifs including Cat and Dog, 13 palettes with a SQUAD 99 black-and-red default, name glow, and star sparkle, then copy the code |
+| Text Generator | `text-generator.html` | Create animated pixel banners for game chat and mail with customizable palettes, letter effects, patterns, and borders |
 
 ## Project structure
 
@@ -40,6 +41,7 @@ Official website of **SQUAD 99**, a Dark War: Survival alliance on Server 619.
 ├── building.html
 ├── armory-planner.html
 ├── pixel-bio.html
+├── text-generator.html
 ├── style.css          # shared styles for every page
 ├── i18n.js            # language switcher + all translations
 ├── calc.js            # Food and Skill Book calculators + cost data
@@ -48,6 +50,7 @@ Official website of **SQUAD 99**, a Dark War: Survival alliance on Server 619.
 ├── buildings.js       # building list + building cost data
 ├── armory-planner.js  # Armory Planner (alliance list, colours, image download)
 ├── pixel-bio.js       # Pixel Art for Bio (sprites, backgrounds, palettes, code generator)
+├── text-generator.js  # Animated pixel banner generator
 └── assets/            # logo, banner and tool icons
 ```
 

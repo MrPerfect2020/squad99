@@ -13,17 +13,44 @@
 <div class="calc" id="pb">
 <h3>Pixel Art for Bio</h3>
 <p class="sub">Pick a background, a motif and colors, type your name, then copy the code into your bio.</p>
-<div class="pbwrap"><canvas id="pbprev"></canvas></div>
-<div class="pbrow">
-<div><label for="pbname">Name</label><input id="pbname" type="text" maxlength="14" autocomplete="off"></div>
-<div><label for="pbbg">Background</label><select id="pbbg"></select></div>
-<div><span class="lb">Name glow</span><div class="seg" id="pbglow"></div></div>
-<div><span class="lb">Star sparkle</span><div class="seg" id="pbspark"></div></div>
+<div class="pb-preview">
+<div class="pbwrap"><canvas id="pbprev" aria-label="Live pixel art preview"></canvas></div>
+<div class="pb-preview-bar"><span><i aria-hidden="true"></i>Live preview</span><button type="button" id="pbpause" aria-pressed="false">Ⅱ Pause</button></div>
 </div>
-<div class="pbsec"><span class="lb">Color palette</span><div class="pbpal" id="pbpal"></div></div>
-<div class="pbsec"><label for="pbcat">Motif</label><select id="pbcat"></select><div class="pbgrid" id="pbgrid"></div></div>
-<div class="btns left"><button type="button" class="btn" id="pbcopy">Copy code</button><button type="button" class="btn ghost" id="pbrand">Random</button></div>
-<div class="pbsec"><label for="pbcode">Code</label><textarea id="pbcode" readonly rows="6" spellcheck="false"></textarea><p class="note" id="pbcount"></p><p class="note">Paste the code into your in-game bio. Colors in the game may look slightly different from the preview.</p></div>
+<div class="pb-panel">
+<div class="pb-panel-title"><h4>Background</h4></div>
+<div class="pb-bgs" id="pbbgs" role="group" aria-label="Background themes"></div>
+</div>
+<div class="pb-layout">
+<div class="pb-column">
+<div class="pb-panel">
+<div class="pb-panel-title"><label for="pbname">Name</label><span id="pbnamecount">0 / 16</span></div>
+<input id="pbname" type="text" maxlength="16" autocomplete="off">
+</div>
+<div class="pb-panel">
+<div class="pb-panel-title"><h4>Color palette</h4></div>
+<div class="pbpal" id="pbpal" role="group" aria-label="Color palette"></div>
+</div>
+<div class="pb-panel">
+<div class="pb-panel-title"><h4>Name glow</h4></div>
+<div class="seg" id="pbglow" role="group" aria-label="Name glow"></div>
+</div>
+</div>
+<div class="pb-column">
+<div class="pb-panel">
+<div class="pb-panel-title"><h4>Motif</h4></div>
+<div class="pb-categories" id="pbcat" role="group" aria-label="Motif category"></div>
+<div class="pbgrid" id="pbgrid"></div>
+</div>
+<div class="pb-panel">
+<div class="pb-panel-title"><h4>Star sparkle</h4></div>
+<div class="seg" id="pbspark" role="group" aria-label="Star sparkle"></div>
+</div>
+</div>
+</div>
+<div class="pb-actions"><button type="button" class="btn" id="pbcopy">Copy code</button><button type="button" class="btn ghost" id="pbrand">Random</button><span id="pbcount" aria-live="polite"></span></div>
+<details class="pb-output"><summary>Code</summary><textarea id="pbcode" readonly rows="6" spellcheck="false" aria-label="Code"></textarea></details>
+<p class="pb-note">Paste the code into your in-game bio. Colors in the game may look slightly different from the preview.</p>
 </div>
 </div></section>
 </main>
