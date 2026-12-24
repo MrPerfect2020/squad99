@@ -21,6 +21,7 @@ Official website of **SQUAD 99**, a Dark War: Survival alliance on Server 619.
 | Hero Star Up Calculator | `hero-star-up.html` | Fragments needed to star up a hero, with a clickable star picker |
 | APC Modding Workshop | `apc-workshop.html` | Titanium Alloy and Design Blueprints needed to upgrade the six APC parts |
 | Building calculator | `buildings.html`, `building.html` | List of every building; each opens a page with upgrade resources and time per level |
+| Armory Planner | `armory-planner.html` | Choose which alliance holds each armory around the Capital, then download the plan as an image |
 
 ## Project structure
 
@@ -36,12 +37,14 @@ Official website of **SQUAD 99**, a Dark War: Survival alliance on Server 619.
 ├── apc-workshop.html
 ├── buildings.html
 ├── building.html
+├── armory-planner.html
 ├── style.css          # shared styles for every page
 ├── i18n.js            # language switcher + all translations
 ├── calc.js            # Food and Skill Book calculators + cost data
 ├── star-calc.js       # Hero Star Up calculator + cost data
 ├── apc-calc.js        # APC Modding Workshop calculator + cost data
 ├── buildings.js       # building list + building cost data
+├── armory-planner.js  # Armory Planner (alliance list, colours, image download)
 └── assets/            # logo, banner and tool icons
 ```
 
