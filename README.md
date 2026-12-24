@@ -24,6 +24,9 @@ Official website of **SQUAD 99**, a Dark War: Survival alliance on Server 619.
 | Armory Planner | `armory-planner.html` | Choose which alliance holds each armory around the Capital, then download the plan as an image |
 | Pixel Art for Bio | `pixel-bio.html` | Build in-game bio art with 16 scenes, 56 motifs including Cat and Dog, 13 palettes with a SQUAD 99 black-and-red default, name glow, and star sparkle, then copy the code |
 | Text Generator | `text-generator.html` | Create animated pixel banners for game chat and mail with customizable palettes, letter effects, patterns, and borders |
+| Server Time | `server-time.html` | Live Dark War Server Time (UTC-02:00), local and worldwide conversions, DST-aware city clocks, presets, 15-minute stepping, and an interactive daylight map |
+
+The Server Time map uses Natural Earth 1:110m land data (public domain), with city pins placed from their latitude and longitude.
 
 ## Project structure
 
@@ -42,6 +45,7 @@ Official website of **SQUAD 99**, a Dark War: Survival alliance on Server 619.
 ├── armory-planner.html
 ├── pixel-bio.html
 ├── text-generator.html
+├── server-time.html
 ├── style.css          # shared styles for every page
 ├── i18n.js            # language switcher + all translations
 ├── calc.js            # Food and Skill Book calculators + cost data
@@ -51,6 +55,7 @@ Official website of **SQUAD 99**, a Dark War: Survival alliance on Server 619.
 ├── armory-planner.js  # Armory Planner (alliance list, colours, image download)
 ├── pixel-bio.js       # Pixel Art for Bio (sprites, backgrounds, palettes, code generator)
 ├── text-generator.js  # Animated pixel banner generator
+├── server-time.js     # Live UTC clock and worldwide time converter
 └── assets/            # logo, banner and tool icons
 ```
 
