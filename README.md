@@ -22,6 +22,7 @@ Official website of **SQUAD 99**, a Dark War: Survival alliance on Server 619.
 | APC Modding Workshop | `apc-workshop.html` | Titanium Alloy and Design Blueprints needed to upgrade the six APC parts |
 | Building calculator | `buildings.html`, `building.html` | List of every building; each opens a page with upgrade resources and time per level |
 | Armory Planner | `armory-planner.html` | Choose which alliance holds each armory around the Capital, then download the plan as an image |
+| Pixel Art for Bio | `pixel-bio.html` | Build pixel art for the in-game bio (background, motif, name, palette, glow, sparkle) and copy the code |
 
 ## Project structure
 
@@ -38,6 +39,7 @@ Official website of **SQUAD 99**, a Dark War: Survival alliance on Server 619.
 ├── buildings.html
 ├── building.html
 ├── armory-planner.html
+├── pixel-bio.html
 ├── style.css          # shared styles for every page
 ├── i18n.js            # language switcher + all translations
 ├── calc.js            # Food and Skill Book calculators + cost data
@@ -45,6 +47,7 @@ Official website of **SQUAD 99**, a Dark War: Survival alliance on Server 619.
 ├── apc-calc.js        # APC Modding Workshop calculator + cost data
 ├── buildings.js       # building list + building cost data
 ├── armory-planner.js  # Armory Planner (alliance list, colours, image download)
+├── pixel-bio.js       # Pixel Art for Bio (sprites, backgrounds, palettes, code generator)
 └── assets/            # logo, banner and tool icons
 ```
 

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pixel Art for Bio | SQUAD 99</title>
+<meta name="description" content="SQUAD 99, a Dark War: Survival alliance. Stronger together.">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="nav"><div class="wrap"><a class="brand" href="index.html"><img src="assets/logo.webp" alt=""><span>SQUAD <b>99</b></span></a><nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="discord.html">Discord</a></li><li><a href="about.html">About</a></li><li><a href="tools.html" aria-current="page">Tools</a></li></ul></nav></div></header>
+<main>
+<section><div class="wrap">
+<a class="back" href="tools.html">Back to Tools</a>
+<div class="calc" id="pb">
+<h3>Pixel Art for Bio</h3>
+<p class="sub">Pick a background, a motif and colors, type your name, then copy the code into your bio.</p>
+<div class="pbwrap"><canvas id="pbprev"></canvas></div>
+<div class="pbrow">
+<div><label for="pbname">Name</label><input id="pbname" type="text" maxlength="14" autocomplete="off"></div>
+<div><label for="pbbg">Background</label><select id="pbbg"></select></div>
+<div><span class="lb">Name glow</span><div class="seg" id="pbglow"></div></div>
+<div><span class="lb">Star sparkle</span><div class="seg" id="pbspark"></div></div>
+</div>
+<div class="pbsec"><span class="lb">Color palette</span><div class="pbpal" id="pbpal"></div></div>
+<div class="pbsec"><label for="pbcat">Motif</label><select id="pbcat"></select><div class="pbgrid" id="pbgrid"></div></div>
+<div class="btns left"><button type="button" class="btn" id="pbcopy">Copy code</button><button type="button" class="btn ghost" id="pbrand">Random</button></div>
+<div class="pbsec"><label for="pbcode">Code</label><textarea id="pbcode" readonly rows="6" spellcheck="false"></textarea><p class="note" id="pbcount"></p><p class="note">Paste the code into your in-game bio. Colors in the game may look slightly different from the preview.</p></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>&copy; 2026 SQUAD 99. Not affiliated with the makers of Dark War: Survival.</span><span>Stronger together.</span></div></footer>
+<script src="i18n.js"></script>
+<script src="pixel-bio.js"></script>
+</body></html>
