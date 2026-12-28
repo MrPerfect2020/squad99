@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Announcement &amp; Mail Builder | SQUAD 99</title>
+<meta name="google" content="notranslate">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css">
+<meta name="claude:search" content="A rich text code builder for in-game announcements and mail. Type on the left, apply colours, sizes, styles, gradients, see a live preview on the right, and copy the tag code. TextMeshPro style editor.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Teko:wght@500;600;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light;--bg:#e9edf0;--panel:#fff;--ink:#17232d;--dim:#586a78;--line:#c6d0d8;--acc:#1f6fa8;--onacc:#fff;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10171d;--panel:#19232b;--ink:#e4ecf1;--dim:#98abb9;--line:#34444f;--acc:#5ab0e6;--onacc:#08131b;--bad:#ff8a80}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10171d;--panel:#19232b;--ink:#e4ecf1;--dim:#98abb9;--line:#34444f;--acc:#5ab0e6;--onacc:#08131b;--bad:#ff8a80}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:16px}h1{font-size:20px;margin:0 0 12px}h2{font-size:14px;margin:0 0 8px}
+button,select,input,textarea{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:6px 9px}
+button{cursor:pointer}button.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}
+textarea{width:100%;min-height:200px;resize:vertical;font-family:ui-monospace,monospace}
+input[type=color]{width:40px;height:34px;padding:2px}input[type=number]{width:68px}
+.sw{width:26px;height:26px;padding:0;border-radius:50%}
+#pv{background:#14202b;color:#f1f5f8;border-radius:6px;padding:14px;min-height:300px;max-height:520px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+#count{color:var(--dim)}#count.over{color:var(--bad);font-weight:700}
+#tabs{border-bottom:2px solid var(--line);padding-bottom:8px}#panes{margin-bottom:12px;max-height:340px;overflow:auto;padding:2px}
+h3{font-size:13px;color:var(--dim);margin:10px 0 6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}.tiles.small{grid-template-columns:repeat(auto-fill,minmax(42px,1fr))}
+details{border:1px solid var(--line);border-radius:6px;padding:8px;margin-bottom:6px}summary{cursor:pointer;font-weight:600}details .row{margin:8px 0 0}
+.chip{border:1px dashed currentColor;border-radius:4px;padding:0 4px;font-size:12px}
+:root:root:root{color-scheme:dark;--bg:#070606;--panel:#130f0f;--ink:#d8d6d2;--dim:#8d8885;--line:#2b2323;--acc:#e0201b;--onacc:#fff;--bad:#ff4a2e;--ember:#ff4a2e;--display:'Teko',Impact,'Arial Narrow',sans-serif;--body:'Barlow','Segoe UI',Arial,'Hiragino Sans','Yu Gothic',sans-serif}
+body{font:400 16px/1.5 var(--body)}
+h1,h2,h3,summary{font-family:var(--display);letter-spacing:.05em}h1{font-size:clamp(34px,6vw,52px);line-height:1;font-weight:700}h2{font-size:28px;font-weight:600}h3{font-size:20px;color:var(--ember);font-weight:600}summary{font-size:20px}
+.grid>section{border-top:3px solid var(--acc);border-radius:18px;padding:clamp(14px,2.5vw,24px);box-shadow:0 14px 40px rgba(0,0,0,.2)}
+input,select,textarea,button{background:var(--bg);border-radius:8px}
+button:hover{border-color:var(--ember)}button.on{background:#281313;color:var(--ink);border-color:var(--acc)}
+:focus-visible{outline-color:var(--ember)}
+#modes button,#tabs button,#bCopy{font:600 20px/1.2 var(--display);letter-spacing:.08em}
+#modes button,#bCopy{padding:8px 24px;border:0;border-radius:0;background:#2b2323;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+#modes button.on,#bCopy{background:var(--acc);color:#fff}#modes button:hover,#bCopy:hover{background:var(--ember);color:#fff}
+#pv{background:var(--bg);border:2px solid var(--acc);border-radius:14px}
+details{background:var(--bg);border-radius:10px}details button{background:var(--panel)}
+.sw{border-radius:50%}
+</style></head><body>
+<header class="nav"><div class="wrap"><a class="brand" href="index.html"><img src="assets/logo.webp" alt=""><span>SQUAD <b>99</b></span></a><nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="discord.html">Discord</a></li><li><a href="about.html">About</a></li><li><a href="tools.html" aria-current="page">Tools</a></li></ul></nav></div></header>
+<main>
+<a class="back" href="tools.html">Back to Tools</a>
+<h1>Message builder</h1>
+<div class="row" id="modes"><button data-m="ann">Announcement (200)</button><button data-m="mail">Mail (2000)</button></div>
+<div class="grid">
+<section><h2>Text</h2>
+<div class="row" id="styles"></div>
+<div class="row"><input type="color" id="c1" value="#3498db" aria-label="Colour"><input id="hex" value="#3498db" size="8" aria-label="Hex code"><button id="bColor">Colour</button><button id="bMark">Highlight</button></div>
+<div class="row" id="sw"></div>
+<div class="row"><span>Gradient to</span><input type="color" id="c2" value="#f1c40f" aria-label="Gradient end colour"><button id="bGrad">Gradient</button><button id="bRain">Rainbow</button></div>
+<div class="row"><select id="tag" aria-label="Tag"></select><input id="val" aria-label="Tag value" size="7"><button id="bTag">Apply</button></div>
+<div class="row"><select id="tpl" aria-label="Template"></select><button id="bRedo">Redo</button></div>
+<div class="row" id="sym"></div>
+<textarea id="t" placeholder="Type here. Select words, then choose a style."></textarea>
+<div class="row"><button id="bStrip">Remove tags from selection</button><button id="bUndo">Undo</button><button id="bClear">Clear</button><button id="bCopy" style="margin-left:auto">Copy code</button></div>
+<span id="count"></span>
+</section>
+<section><h2>Preview</h2><div id="pv"></div><p>Approximate. Check fonts and sizes in game.</p></section>
+</div>
+</main>
+<footer><div class="wrap"><span>&copy; 2026 SQUAD 99. Not affiliated with the makers of Dark War: Survival.</span><span>Stronger together.</span></div></footer>
+<script>
+const $=id=>document.getElementById(id),t=$('t');
+let mode='ann',text={ann:'<color=#3498db> How to Apply for a Buff: </color>',mail:'<align=left><size=15><line-height=18>\n<color=#3498db>How to Apply for a Buff:</color>'},hist=[];
+try{const s=JSON.parse(localStorage.getItem('mb'));if(s&&typeof s.ann=='string'&&typeof s.mail=='string')text=s}catch(e){}
+const LIM={ann:200,mail:2000};
+function render(){
+ const v=t.value;text[mode]=v;
+ const n=[...v].length,L=LIM[mode];$('count').textContent=n+' / '+L+' characters, tags included'+(n>L?' ('+(n-L)+' over)':'');$('count').className=n>L?'over':'';
+ preview(v);try{localStorage.setItem('mb',JSON.stringify(text))}catch(e){}
+}
+function preview(v){
+ const out=$('pv');out.textContent='';let stack=[],line;
+ const newline=()=>{line=document.createElement('div');line.style.minHeight='1.3em';out.append(line)};newline();
+ const last=n=>{for(let i=stack.length-1;i>=0;i--)if(stack[i][0]==n)return stack[i][1]};
+ const put=s=>{const e=document.createElement('span'),c=e.style,has=n=>last(n)!==undefined,clamp=x=>Math.min(60,Math.max(8,x));
+  e.textContent=s;
+  if(has('color'))c.color=last('color');
+  if(has('mark'))c.background=last('mark');
+  if(has('b'))c.fontWeight=700;if(has('i'))c.fontStyle='italic';
+  c.textDecoration=(has('u')?'underline ':'')+(has('s')?'line-through':'');
+  if(has('size')){const z=last('size'),f=parseFloat(z)||15;c.fontSize=clamp(z.endsWith('%')?15*f/100:/^[+-]/.test(z)?15+f:f)+'px'}
+  if(has('sup')){c.verticalAlign='super';c.fontSize='75%'}if(has('sub')){c.verticalAlign='sub';c.fontSize='75%'}
+  if(has('uppercase')||has('allcaps'))c.textTransform='uppercase';if(has('lowercase'))c.textTransform='lowercase';if(has('smallcaps'))c.fontVariant='small-caps';
+  if(has('cspace'))c.letterSpacing=parseFloat(last('cspace'))+'px';
+  if(has('mspace'))c.fontFamily='monospace';
+  if(has('voffset')){c.position='relative';c.bottom=parseFloat(last('voffset'))+'px'}
+  if(has('rotate')){c.display='inline-block';c.transform='rotate('+-parseFloat(last('rotate'))+'deg)'}
+  if(has('align'))line.style.textAlign=last('align');
+  if(has('line-height'))line.style.lineHeight=Math.max(16,parseFloat(last('line-height'))||20)+'px';
+  if(has('indent'))line.style.textIndent=parseFloat(last('indent'))+'px';
+  if(has('alpha'))c.opacity=parseInt(last('alpha').slice(1),16)/255;
+  if(has('margin'))line.style.margin='0 '+parseFloat(last('margin'))+'px';
+  if(has('width'))line.style.width=last('width').endsWith('%')?last('width'):parseFloat(last('width'))+'px';
+  line.append(e);return e};
+ for(const p of v.split(/(<[^<>\n]*>|\n)/)){
+  if(!p)continue;if(p=='\n'){newline();continue}
+  let m;
+  if(/^<sprite\b/i.test(p)){const a=p.match(/(?:anim="|=|index=)([\d,]+)/);put('sprite '+(a?a[1]:'')).className='chip'}
+  else if(/^<br>$/i.test(p))newline();
+  else if(m=p.match(/^<space=([\d.]+)/i)){put('').style.cssText='display:inline-block;width:'+m[1]+'px'}
+  else if(m=p.match(/^<alpha=(#[0-9a-f]{2})>$/i))stack.push(['alpha',m[1]]);
+  else if(m=p.match(/^<\/([\w-]+)>$/)){const n=m[1].toLowerCase();for(let i=stack.length-1;i>=0;i--)if(stack[i][0]==n){stack.splice(i,1);break}}
+  else if(m=p.match(/^<(#[0-9a-f]{3,8})>$/i))stack.push(['color',m[1]]);
+  else if(m=p.match(/^<(b|i|u|s|sup|sub|uppercase|allcaps|lowercase|smallcaps|color|mark|size|align|line-height|cspace|mspace|voffset|indent|rotate|margin|width)(?:=("?)([^">]*)\2)?>$/i))stack.push([m[1].toLowerCase(),m[3]||''])
+  else put(p);
+ }
+}
+function set(v,a,b){redo=[];hist.push(t.value);t.value=v;t.focus();t.setSelectionRange(a,b);render()}
+function replace(fn){const a=t.selectionStart,b=t.selectionEnd,r=fn(t.value.slice(a,b));set(t.value.slice(0,a)+r+t.value.slice(b),a,a+r.length)}
+function wrap(o,c){const a=t.selectionStart,b=t.selectionEnd,v=t.value;set(v.slice(0,a)+o+v.slice(a,b)+c+v.slice(b),a+o.length,b+o.length)}
+[['b','Bold'],['i','Italic'],['u','Underline'],['s','Strike'],['uppercase','UPPER'],['lowercase','lower'],['smallcaps','Small caps'],['sup','Superscript'],['sub','Subscript']].forEach(([k,n])=>{const x=document.createElement('button');x.textContent=n;x.onclick=()=>wrap('<'+k+'>','</'+k+'>');$('styles').append(x)});
+const hex=()=>$('c1').value;
+'#ffffff #3498db #2ecc71 #f1c40f #e67e22 #e74c3c #9b59b6 #1abc9c #ff69b4 #95a5a6 #000000 #c0392b #d35400 #27ae60 #16a085 #2980b9 #8e44ad #00ffff #ffd700 #7fff00'.split(' ').forEach(h=>{const x=document.createElement('button');x.className='sw';x.style.background=h;x.title=h;x.setAttribute('aria-label',h);x.onclick=()=>{$('c1').value=$('hex').value=h;wrap('<color='+h+'>','</color>')};$('sw').append(x)});
+$('c1').oninput=()=>$('hex').value=hex();
+$('hex').onchange=e=>{if(/^#[0-9a-f]{6}$/i.test(e.target.value))$('c1').value=e.target.value;else e.target.value=hex()};
+$('bColor').onclick=()=>wrap('<color='+hex()+'>','</color>');
+$('bMark').onclick=()=>wrap('<mark='+hex()+'55>','</mark>');
+function paint(fn){replace(s=>{const parts=s.split(/(<[^<>]*>)/),n=parts.reduce((a,p,i)=>a+(i%2?0:[...p.replace(/\s/g,'')].length),0);let k=0;return parts.map((p,i)=>i%2?p:[...p].map(ch=>/\s/.test(ch)?ch:'<'+fn(k++,n)+'>'+ch).join('')+(p.trim()?'</color>':'')).join('')})}
+const toHex=a=>'#'+a.map(x=>Math.round(x).toString(16).padStart(2,'0')).join(''),rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+$('bGrad').onclick=()=>{const a=rgb(hex()),b=rgb($('c2').value);paint((k,n)=>toHex(a.map((x,j)=>x+(b[j]-x)*(n>1?k/(n-1):0))))};
+$('bRain').onclick=()=>{const c=['#e74c3c','#e67e22','#f1c40f','#2ecc71','#3498db','#9b59b6'];paint(k=>c[k%6])};
+const TAGS={size:'20','line-height':'18',align:'center',cspace:'2',mspace:'12',voffset:'4',indent:'20',rotate:'10',margin:'20',width:'80%',space:'20',alpha:'#88'};
+for(const k in TAGS)$('tag').add(new Option(k,k));
+($('tag').onchange=()=>$('val').value=TAGS[$('tag').value])();
+$('bTag').onclick=()=>{const k=$('tag').value;const o='<'+k+'='+$('val').value+'>';k=='space'||k=='alpha'?replace(s=>o+s):wrap(o,'</'+k+'>')};
+$('bStrip').onclick=()=>replace(s=>s.replace(/<[^<>\n]*>/g,''));
+let redo=[];
+$('bUndo').onclick=()=>{if(hist.length){redo.push(t.value);t.value=hist.pop();render()}};
+$('bRedo').onclick=()=>{if(redo.length){hist.push(t.value);t.value=redo.pop();render()}};
+'» « ~ 【 】 『 』'.split(' ').forEach(s=>{const x=document.createElement('button');x.textContent=s;x.onclick=()=>replace(v=>v+s);$('sym').append(x)});
+const TPL={'War reminder':'<color=#e74c3c><b>» War Reminder «</b></color>\nStarts at [time]. Be online!','Buff request':'<color=#3498db>How to Apply for a Buff:</color>\n1. [step]\n2. [step]','Welcome':'<color=#2ecc71><b>~ Welcome ~</b></color>\nPlease read the alliance rules.','Event':'<color=#f1c40f><b>~ [Event name] ~</b></color>\nTime: [time]','Shield':'<color=#3498db><b>【 Shield Up 】</b></color>\nTurn on your shield before [time].','Rally':'<color=#e67e22><b>» Rally Call «</b></color>\nTarget: [name]\nJoin at [time].','Donation':'<color=#9b59b6><b>Alliance Tech</b></color>\nPlease donate to [tech] today.','Rules':'<b>Alliance Rules</b>\n» Be respectful\n» Join events when you can\n» Tell us if you will be away','Schedule':'<b>This Week</b>\n» [day] [event] [time]\n» [day] [event] [time]','Thank you':'<color=#f1c40f>~ Great work, everyone! ~</color>'};
+$('tpl').add(new Option('Insert a template',''));for(const k in TPL)$('tpl').add(new Option(k,k));
+$('tpl').onchange=e=>{const k=e.target.value;if(k)replace(s=>s+TPL[k]);e.target.value=''};
+const more=(id,list)=>{const r=document.createElement('div');r.className='row';r.id=id;t.before(r);list.forEach(([n,f])=>{const x=document.createElement('button');x.textContent=n;x.onclick=f;r.append(x)})};
+more('presets',[['Heading',()=>wrap('<align=center><size=22><color=#f1c40f><b>','</b></color></size></align>')],['Warning',()=>wrap('<color=#e74c3c><b>【 ',' 】</b></color>')],['Note',()=>wrap('<color=#95a5a6><i>','</i></color>')],['Time tag',()=>wrap('<mark=#3498db55><b> ',' </b></mark>')]]);
+const lines=fn=>replace(s=>s.split('\n').map(fn).join('\n'));
+more('tools',[['Centre all',()=>set('<align=center>'+t.value+'</align>',0,0)]]);
+more('frames',['【 】','『 』','~ ~','» «'].map(p=>{const [a,b]=p.split(' ');return [a+' Aa '+b,()=>wrap(a+' ',' '+b)]}));
+more('dividers',['~','-','='].map(c=>[c.repeat(4),()=>replace(s=>s+'\n'+c.repeat(c.length>1?6:12)+'\n')]));
+more('cases',[['ABC',()=>replace(s=>s.split(/(<[^<>]*>)/).map((p,i)=>i%2?p:p.toUpperCase()).join(''))],['abc',()=>replace(s=>s.split(/(<[^<>]*>)/).map((p,i)=>i%2?p:p.toLowerCase()).join(''))],['Title Case',()=>replace(s=>s.split(/(<[^<>]*>)/).map((p,i)=>i%2?p:p.replace(/(^|\s)(\S)/g,(m,a,b)=>a+b.toUpperCase())).join(''))]]);
+let saved=[];try{const x=JSON.parse(localStorage.getItem('mbs'));if(Array.isArray(x))saved=x}catch(e){}
+more('drafts',[['Save draft',()=>{if(!t.value.trim())return;saved=[t.value,...saved.filter(v=>v!=t.value)].slice(0,10);keep()}]]);
+const pick=document.createElement('select');pick.setAttribute('aria-label','Saved drafts');$('drafts').append(pick);
+function keep(){try{localStorage.setItem('mbs',JSON.stringify(saved))}catch(e){}pick.length=0;pick.add(new Option('Saved drafts ('+saved.length+')',''));saved.forEach((v,i)=>pick.add(new Option(v.replace(/<[^<>]*>/g,'').trim().slice(0,30)||'Draft',i)))}
+pick.onchange=()=>{if(pick.value!=='')set(saved[pick.value],0,0);pick.value=''};keep();
+$('bClear').onclick=()=>set('',0,0);
+$('bCopy').onclick=async()=>{const b=$('bCopy');try{await navigator.clipboard.writeText(t.value);b.textContent='Copied'}catch(e){t.select();b.textContent=document.execCommand('copy')?'Copied':'Press Ctrl+C'}setTimeout(()=>b.textContent='Copy code',1500)};
+function go(m){mode=m;t.value=text[m];hist=[];redo=[];document.querySelectorAll('#modes button').forEach(b=>b.className=b.dataset.m==m?'on':'');render()}
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>go(b.dataset.m));
+const ADD={War:{'Attack time':'<color=#e74c3c><b>Attack at [time]</b></color>\nGather 10 minutes early.','Defence':'<color=#e67e22><b>Defend [place]</b></color>\nSend troops now.','Result':'<b>Battle Report</b>\nOur score: [score]\nWell fought!'},Alliance:{'New member':'<color=#2ecc71>Welcome [name]!</color>\nGlad to have you.','Inactivity':'<b>Activity Check</b>\nPlease log in by [date] or message an officer.','Meeting':'<color=#3498db><b>Alliance Meeting</b></color>\n[day] at [time]','Promotion':'~ Congratulations [name] on becoming [rank]! ~','Vote':'<b>Quick Vote</b>\n[question]\n1. [option]\n2. [option]'},Notices:{'Urgent':'<color=#e74c3c><size=22><b>【 URGENT 】</b></size></color>\n[message]','Maintenance':'<color=#95a5a6>Game maintenance at [time].</color>\nFinish your marches early.','Time change':'<b>Time Change</b>\n[event] now starts at [time].'}};
+const GROUP={War:['War reminder','Rally','Shield'],Alliance:['Welcome','Rules','Donation','Thank you'],Notices:['Buff request','Event','Schedule']};
+const MORE={War:{'Scout first':'<b>Scout before attacking.</b>\nShare reports in chat.','Hold fire':'<color=#f1c40f><b>【 Do not attack [name] 】</b></color>\nWait for orders.','Reinforce':'<color=#e74c3c>Reinforce [name] now!</color>','Teams':'<b>War Teams</b>\nAttack: [names]\nDefence: [names]','Stand down':'<color=#95a5a6>Stand down. Bring troops home.</color>'},Alliance:{'Goodbye':'Thank you [name], and good luck!','Officer needed':'<b>Officers Wanted</b>\nMessage [name] if interested.','Recruiting':'<color=#2ecc71><b>We are recruiting!</b></color>\nActive players welcome.','Move hive':'<b>Hive Move</b>\nRelocate near [location] by [time].','Help taps':'Please tap Help for your allies.'},Events:{'Starts soon':'<color=#3498db><b>[Event] starts in 30 minutes</b></color>','Sign up':'<b>[Event] Sign-up</b>\nReply with your name by [time].','Now live':'<color=#2ecc71><b>» [Event] is live!</b></color>','Last call':'<color=#e67e22><b>Last call for [event]!</b></color>','Ended':'[Event] has ended. Thanks for joining!'},Greetings:{'Good morning':'<color=#f1c40f>~ Good morning, team!</color>','Good night':'<color=#9b59b6>~ Good night. Shields on!</color>','Birthday':'~ Happy birthday, [name]! ~','New year':'<color=#ffd700><b>~ Happy New Year! ~</b></color>','Festive':'<color=#e74c3c>Happy </color><color=#2ecc71>holidays!</color>'}};
+for(const g in MORE)ADD[g]={...ADD[g],...MORE[g]};GROUP.Events=[];GROUP.Greetings=[];
+const area=t.previousElementSibling.parentNode,up=id=>$(id).parentNode,bar=document.createElement('div');bar.className='row';
+const rowOf={tag:up('tag'),color:up('c1'),grad:up('c2'),tpl:up('tpl')};
+$('bUndo').after($('bRedo'));rowOf.tpl.remove();
+const tplBox=document.createElement('div');for(const g in GROUP){const h=document.createElement('h2');h.textContent=g;const r=document.createElement('div');r.className='row';const all={...Object.fromEntries(GROUP[g].map(k=>[k,TPL[k]])),...ADD[g]};for(const k in all){const x=document.createElement('button');x.textContent=k;x.onclick=()=>replace(s=>s+all[k]);r.append(x)}tplBox.append(h,r)}
+const TABS={Style:[$('styles'),$('presets'),$('cases')],Colour:[rowOf.color,$('sw'),rowOf.grad],Layout:[rowOf.tag,$('tools')],Insert:[$('sym'),$('frames'),$('dividers')],Templates:[tplBox],Drafts:[$('drafts')]};
+const panes=document.createElement('div');area.querySelector('h2').after(bar,panes);
+for(const n in TABS){const p=document.createElement('div');p.append(...TABS[n]);panes.append(p);const x=document.createElement('button');x.textContent=n;x.onclick=()=>{[...panes.children].forEach(c=>c.hidden=c!=p);[...bar.children].forEach(b=>b.className=b==x?'on':'')};bar.append(x)}
+bar.firstChild.click();
+bar.id='tabs';panes.id='panes';
+const head=(el,n)=>{const h=document.createElement('h3');h.textContent=n;el.before(h)};
+[[$('styles'),'Text style'],[$('presets'),'One-tap styles'],[$('cases'),'Letter case'],[rowOf.color,'Pick a colour'],[$('sw'),'Quick colours'],[rowOf.grad,'Multi-colour'],[rowOf.tag,'Size, alignment and spacing'],[$('tools'),'Lines'],[$('sym'),'Symbols'],[$('frames'),'Frames'],[$('dividers'),'Dividers'],[$('drafts'),'Saved drafts']].forEach(a=>head(...a));
+[$('styles'),$('presets'),$('cases'),$('tools'),$('frames'),$('dividers')].forEach(r=>r.classList.add('tiles'));$('sym').classList.add('tiles','small');
+[...tplBox.querySelectorAll('h2')].forEach((h,i)=>{const d=document.createElement('details'),s=document.createElement('summary'),r=h.nextElementSibling;s.textContent=h.textContent+' ('+r.children.length+')';r.classList.add('tiles');d.open=!i;d.append(s,r);h.replaceWith(d)});
+t.oninput=()=>{redo=[];render()};go('ann');
+</script>
+<script src="i18n.js"></script>
+</body></html>
