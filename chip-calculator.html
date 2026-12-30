@@ -10,7 +10,7 @@ body{margin:0;background:var(--ink);color:var(--steel);font:400 17px/1.55 var(--
 :focus-visible{outline:2px solid var(--ember);outline-offset:3px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 h1,h2,h3{font-family:var(--display);letter-spacing:.04em;line-height:1;margin:0}
-h1{font-size:clamp(48px,10vw,84px);padding-top:36px}h2{font-size:36px;margin-bottom:14px}h3{font-size:26px}
+h1{font-size:36px;padding-top:36px}h2{font-size:36px;margin-bottom:14px}h3{font-size:26px}
 p{max-width:62ch}.dim{color:var(--ash)}
 .btn{padding:8px 24px;font:600 21px/1.2 var(--display);letter-spacing:.08em;border:0;background:var(--coal);color:var(--steel);cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
 .btn[aria-pressed=true]{background:var(--blood);color:#fff}.btn:hover{background:var(--ember);color:#fff}
@@ -50,7 +50,24 @@ section{margin-top:44px}.scroll{overflow-x:auto}footer{margin-top:44px;padding:2
 .three{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
 section.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));align-items:start;gap:28px}
 .two{grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}
-</style></head><body><main class="wrap">
+.chip-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(7,6,6,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.chip-header-inner{max-width:1040px;height:60px;margin:auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.chip-header-inner select{width:auto;max-width:104px;margin:0;padding:6px 8px;background:var(--ink);color:var(--steel);border:1px solid var(--line);font:400 15px var(--body)}
+.chip-brand{display:flex;align-items:center;gap:10px;color:var(--steel);font:700 26px/1 var(--display);letter-spacing:.06em;text-decoration:none;white-space:nowrap}
+.chip-brand img{height:34px;width:auto}
+.chip-brand b{color:var(--blood)}
+.chip-nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.chip-nav a{color:var(--ash);font:600 20px var(--display);letter-spacing:.08em;text-decoration:none;white-space:nowrap}
+.chip-nav a:hover,.chip-nav a[aria-current=page]{color:var(--steel)}
+.chip-nav a[aria-current=page]{border-bottom:2px solid var(--blood)}
+.chip-back{display:inline-block;margin:18px 0 12px;color:var(--ash);font:600 20px var(--display);letter-spacing:.06em;text-decoration:none}
+.chip-back:hover{color:var(--steel)}
+@media(max-width:640px){.chip-header-inner{padding:0 12px}.chip-brand span{display:none}.chip-brand img{height:28px}.chip-nav ul{gap:10px}.chip-nav a{font-size:17px}}
+@media(max-width:420px){.chip-header-inner{gap:5px;padding:0 10px}.chip-header-inner select{max-width:76px;padding:4px}}
+</style></head><body>
+<header class="nav chip-header"><div class="wrap chip-header-inner"><a class="chip-brand" href="index.html"><img src="assets/logo.webp" alt=""><span>SQUAD <b>99</b></span></a><nav class="chip-nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="discord.html">Discord</a></li><li><a href="about.html">About</a></li><li><a href="tools.html" aria-current="page">Tools</a></li></ul></nav></div></header>
+<main class="wrap">
+<a class="chip-back" href="tools.html">Back to Tools</a>
 <h1>Chip Calculator</h1>
 <p class="dim">Tap a chip and pick its stars to see how many chip copies and how much Advanced Chip Material you still need.</p>
 
@@ -136,4 +153,6 @@ document.addEventListener('change',e=>{const id=e.target.id,v=Math.max(0,Math.fl
  render()});
 $('costs').innerHTML='<tr><th>Star</th><th>Checkpoints</th><th>Copies</th></tr>'+C.map(([p,c],i)=>`<tr><td>${L(i+1)}</td><td>${p.map(x=>x+'/10').join(', ')}</td><td>${p.length} × ${c} = ${p.length*c}</td></tr>`).join('');
 render();
-</script></body></html>
+</script>
+<script src="i18n.js"></script>
+</body></html>
